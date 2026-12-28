@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Meet Jorjin Booking System — Jing-Yuan Huang</title>
+
+    <!-- Social share preview (Open Graph / Twitter) -->
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://jingyuanhuang.com/meet.html" />
+    <meta property="og:title" content="Meet Jorjin Booking System — Jing-Yuan Huang" />
+    <meta property="og:description" content="A trade-show meeting booking system, researched, designed, built and shipped solo after interviewing all 7 sales staff. Live for CES 2027." />
+    <meta property="og:image" content="https://jingyuanhuang.com/pictures/meet.webp" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Meet Jorjin Booking System — Jing-Yuan Huang" />
+    <meta name="twitter:description" content="A trade-show meeting booking system, researched, designed, built and shipped solo after interviewing all 7 sales staff. Live for CES 2027." />
+    <meta name="twitter:image" content="https://jingyuanhuang.com/pictures/meet.webp" />
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.1/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-4bw+/aepP/YC94hEpVNVgiZdgIC5+VKNBQNGCHeKRQN+PtmoHDEXuppvnDJzQIu9" crossorigin="anonymous"/>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.2/font/bootstrap-icons.css">
+    <link rel="stylesheet" href="./styles/style.css" />
+    <link rel="shortcut icon" href="./pictures/mypic_ficon.png" type="image/png">
+  </head>
+  <body>
+
+    <header>
+      <a class="logo" href="index.html">
+        <img src="./ICONS/yuan-logo.svg" alt="Jingyuan Huang">
+      </a>
+      <button class="menu-toggle"><i class="bi bi-list"></i></button>
+      <nav>
+        <button class="close-menu"><i class="bi bi-x"></i></button>
+        <ul>
+          <li><a href="index.html#work">Work</a></li>
+          <li><a href="about.html">About</a></li>
+          <li><a href="mailto:jingyuanhuangg@gmail.com">Contact</a></li>
+        </ul>
+      </nav>
+    </header>
+
+    <main>
+      <section class="casestudy-area">
+        <div class="cs-wrap">
+
+          <!-- ── Sticky meta column ── -->
+          <aside class="cs-meta">
+            <h1 class="cs-title">Meet Jorjin — Trade-Show Booking System</h1>
+            <p class="cs-subtitle">One schedule for customers and sales, replacing private spreadsheets and email threads.</p>
+
+            <div class="cs-meta-block">
+              <span class="cs-eyebrow">Timeline</span>
+              <p>2026 · Jorjin Technologies</p>
+            </div>
+
+            <div class="cs-meta-block">
+              <span class="cs-eyebrow">Team</span>
+              <p>Solo — research, design, build</p>
+            </div>
+
+            <div class="cs-meta-block">
+              <span class="cs-eyebrow">My Role</span>
+              <ul>
+                <li>Interviews with all 7 sales staff</li>
+                <li>Customer booking page</li>
+                <li>Sales schedule &amp; admin</li>
+                <li>Front-end, database logic, launch</li>
+              </ul>
+            </div>
+
+            <div class="cs-meta-block">
+              <span class="cs-eyebrow">Stack</span>
+              <p>Next.js · TypeScript · Tailwind CSS · Supabase (PostgreSQL)</p>
+            </div>
+
+            <div class="cs-meta-block">
+              <span class="cs-eyebrow">Status</span>
+              <p>In production for CES 2027</p>
+            </div>
+          </aside>
+
+          <!-- ── Scrolling content column ── -->
+          <div class="cs-body">
+            <img class="cs-hero" style="margin-bottom:0.75rem;" src="./pictures/meet.webp" alt="Customer booking page for CES 2027: a four-day grid of time slots marked available, full, not available, or lunch break">
+            <p class="cs-caption" style="margin-bottom:3rem;">The customer page. Every screen in this case study uses invented bookings and contact details.</p>
+
+            <!-- PROBLEM -->
+            <section class="cs-section" id="problem">
+              <span class="cs-eyebrow">Problem</span>
+              <h2 class="cs-headline">Seven salespeople, and no shared answer to “who is coming when?”</h2>
+              <p>Interviewed all 7 sales staff — 5 domestic, 2 overseas — before designing anything. There was no booking mechanism to improve: each rep kept a private sheet and tracked meeting requests over email.</p>
+              <p>Two failures followed from that. Details got missed in the threads, and the same customer's request could be handled twice, because nobody could see that a colleague already had it.</p>
+            </section>
+
+            <!-- ANALYSIS -->
+            <section class="cs-section" id="analysis">
+              <span class="cs-eyebrow">Analysis</span>
+              <h2 class="cs-headline">A booking form alone would only have added another inbox.</h2>
+              <p>Customers need to know one thing: which times are open. Sales need to know who is coming, who is out visiting, and which times are being held. Those are two views of the same schedule, so both had to read from one record.</p>
+              <ul class="cs-list">
+                <li><strong>Customers</strong> choose a time and leave their details. No account, no login.</li>
+                <li><strong>Sales</strong> see suite meetings and off-site visits side by side, and can book on a customer's behalf.</li>
+              </ul>
+            </section>
+
+            <!-- DECISIONS -->
+            <section class="cs-section" id="schedule">
+              <span class="cs-eyebrow">Decision 1 — One schedule</span>
+              <h2 class="cs-headline">Put visits in and visits out on the same grid.</h2>
+              <p>Each day has two columns: meetings in the suite, and visits to customers elsewhere. A rep checking a time sees both without cross-referencing a second sheet. Setup blocks and dinners sit on the same grid with dashed borders, marking them as visible to sales only.</p>
+              <figure>
+                <img src="./pictures/meet_admin.webp" alt="Sales schedule: five days, each split into suite meetings and off-site visits, with VIP, blocked, lunch and sales-only slots">
+                <figcaption>The sales schedule, in Chinese for the team that uses it. Red dots mark bookings made by sales; NEW marks unread customer bookings. Demo data.</figcaption>
+              </figure>
+              <p><strong>Trade-off:</strong> two columns a day makes a wide, dense table that scrolls sideways on a small screen. I kept the density, because splitting it into separate pages would bring back the cross-checking it was meant to remove.</p>
+            </section>
+
+            <section class="cs-section" id="visibility">
+              <span class="cs-eyebrow">Decision 2 — Visibility</span>
+              <h2 class="cs-headline">Show customers what they can act on, and nothing about each other.</h2>
+              <p>A VIP slot reads “Not available” on the public page, the same as a blocked one. Customers see how many spots remain, never who holds the others. Sales-only slots don't appear at all.</p>
+              <div class="cs-figrow cs-2up">
+                <figure class="cs-fig">
+                  <img src="./pictures/meet_view_customer.webp" alt="Customer view of January 6 and 7, with the VIP slot shown as Not available">
+                  <h6>What a customer sees</h6>
+                  <p>Jan 6, 10:00 is simply not available.</p>
+                </figure>
+                <figure class="cs-fig">
+                  <img src="./pictures/meet_view_admin.webp" alt="Sales view of the same mornings, with the VIP slot, company names and an off-site visit visible">
+                  <h6>What sales sees</h6>
+                  <p>The same slot, held for a VIP.</p>
+                </figure>
+              </div>
+              <p>An early version put the whole page behind an invite code. I removed it: general slots are open to anyone, and only VIP slots go through sales. That costs some control over who books, so sales can still edit or cancel any booking, or close booking for the whole show.</p>
+            </section>
+
+            <section class="cs-section" id="conflict">
+              <span class="cs-eyebrow">Decision 3 — Conflicts</span>
+              <h2 class="cs-headline">The page can be out of date. The booking can't be.</h2>
+              <p>A customer may spend minutes on the form while someone else takes the last spot. The availability on screen is therefore only a hint; the real check happens at submission.</p>
+              <ol class="cs-steps">
+                <li><strong>Check and write in one step.</strong> The database locks the slot, counts its bookings, then saves. Two people can't both take the last place.</li>
+                <li><strong>Apply the same lock to capacity changes.</strong> Otherwise a rep lowering a slot's limit could collide with an incoming booking and leave it overfilled.</li>
+                <li><strong>Say what happened, and remove the dead end.</strong> The message says the time just filled up, the submit button disappears because retrying can't work, and closing the form refreshes the grid.</li>
+              </ol>
+              <figure>
+                <img src="./pictures/meet_full.webp" alt="Booking form showing the message: This time just filled up. Please pick another time. The submit button is gone." style="max-width:420px; margin:0 auto;">
+                <figcaption>Losing the last spot: the reason is stated and the button that can no longer work is gone. Demo data.</figcaption>
+              </figure>
+            </section>
+
+            <section class="cs-section" id="notifications">
+              <span class="cs-eyebrow">Decision 4 — Notifications</span>
+              <h2 class="cs-headline">Email alerts never arrived, so the alert moved into the schedule.</h2>
+              <p>Built email notifications for new bookings first. The sender domain couldn't be verified, so no message ever went out, and I took the feature out instead of leaving in something sales might rely on.</p>
+              <p>New bookings now appear at the top of the schedule and carry a NEW badge in the grid, with the unread count in the browser tab. The page refreshes itself, but pauses while a dialog is open so it doesn't interrupt someone mid-edit.</p>
+              <p><strong>Trade-off:</strong> a rep has to have the schedule open to notice a booking. Customers don't get a confirmation email either; the confirmation is on screen only. Email is the first thing I would add back.</p>
+            </section>
+
+            <!-- VALIDATION -->
+            <section class="cs-section" id="validation">
+              <span class="cs-eyebrow">Validation</span>
+              <h2 class="cs-headline">Tested the collision, not just the happy path.</h2>
+              <p>Sent simultaneous requests for the same slot, more than it had room for. Only as many as there were spots went through; the rest were told it was full.</p>
+              <p>I haven't run formal usability tests on this one. What I have is the interviews beforehand and feedback from sales in use.</p>
+            </section>
+
+            <!-- RESULT -->
+            <section class="cs-section" id="result">
+              <span class="cs-eyebrow">Result</span>
+              <h2 class="cs-headline">In use for CES 2027.</h2>
+
+              <div class="result-card">
+                <div class="result-metric"><span>5 VIP customers booked and scheduled</span></div>
+                <p>Bookings and visit scheduling for CES 2027 (Jan 6–9, 2027, Las Vegas) have been handled through the system.</p>
+              </div>
+
+              <div class="result-card">
+                <div class="result-metric"><span>Private sheets → one shared schedule</span></div>
+                <p>Feedback from sales has been positive. I didn't measure time saved, so there is no figure for it here.</p>
+              </div>
+
+              <p>Show dates, venue, time zone and slot length are stored as settings, so most of the system carries over to the next show. The venue map and contact card are still specific to this one.</p>
+            </section>
+
+          </div>
+        </div>
+      </section>
+
+      <footer>
+        <div class="footer-container">
+          <h2>Let's Connect</h2>
+          <p>Interested in working together or looking to chat over coffee? Shoot me a message and let's talk!</p>
+          <nav class="footer-links">
+            <a href="https://www.linkedin.com/in/huang-jingyuan/" target="_blank"><i class="bi bi-linkedin" style="font-size:1.5rem;"></i></a>
+            <a href="https://github.com/jing-yuan-huang" target="_blank"><i class="bi bi-github" style="font-size:1.5rem;"></i></a>
+            <a href="mailto:jingyuanhuangg@gmail.com" target="_blank"><i class="bi bi-envelope-fill" style="font-size:1.5rem;"></i></a>
+          </nav>
+          <p class="copyright">&copy; 2025 Jingyuan Huang</p>
+        </div>
+      </footer>
+    </main>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.1/js/bootstrap.min.js" integrity="sha512-fHY2UiQlipUq0dEabSM4s+phmn+bcxSYzXP4vAXItBvBHU7zAM/mkhCZjtBEIJexhOMzZbgFlPLuErlJF2b+0g==" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
+    <script src="./app.js" defer></script>
+  </body>
+</html>

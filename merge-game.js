@@ -17,15 +17,11 @@ document.addEventListener('DOMContentLoaded', function () {
     { src: './pictures/merge/2.png',  radius: 40 },
     { src: './pictures/merge/3.png',  radius: 38 },
     { src: './pictures/merge/4.png',  radius: 46 },
-    { src: './pictures/merge/5.png',  radius: 56 },
     { src: './pictures/merge/6.png',  radius: 66 },
     { src: './pictures/merge/7.png',  radius: 78 },
     { src: './pictures/merge/8.png',  radius: 90 },
-    { src: './pictures/merge/9.png',  radius: 104 },
     { src: './pictures/merge/10.png', radius: 120 },
     { src: './pictures/merge/11.png', radius: 140 },
-    { src: './pictures/merge/15.png', radius: 96 },
-    { src: './pictures/merge/16.png', radius: 90 },
     { src: './pictures/merge/17.png', radius: 100 },
     { src: './ICONS/icon-02.svg', radius: 30 },
     { src: './ICONS/icon-04.svg', radius: 28 }
@@ -33,7 +29,7 @@ document.addEventListener('DOMContentLoaded', function () {
   // ────────────────────────────────────────────────────────────
 
   var MAX_TIER = TIERS.length - 1;
-  var MAX_BODIES = 20;
+  var MAX_BODIES = 16;
 
   // 凸包（Andrew monotone chain），用來把圖片輪廓轉成碰撞多邊形
   function cross(o, a, b) { return (a.x - o.x) * (b.y - o.y) - (a.y - o.y) * (b.x - o.x); }
