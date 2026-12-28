@@ -28,6 +28,15 @@ document.addEventListener('DOMContentLoaded', function () {
   ];
   // ────────────────────────────────────────────────────────────
 
+  // 手機／觸控裝置：只播放掉落動畫，不接受點擊、也不隨捲動晃動
+  var INTERACTIVE = !window.matchMedia('(max-width: 768px), (hover: none) and (pointer: coarse)').matches;
+  if (!INTERACTIVE) canvas.style.pointerEvents = 'none';
+
+  // 窄螢幕把物件縮小，避免堆高後蓋住自介文字
+  if (window.matchMedia('(max-width: 768px)').matches) {
+    TIERS.forEach(function (t) { t.radius *= 0.6; });
+  }
+
   var MAX_TIER = TIERS.length - 1;
   var MAX_BODIES = 16;
 
@@ -194,6 +203,7 @@ document.addEventListener('DOMContentLoaded', function () {
   var hoverX = 0, hoverY = 0, isHovering = false;
 
   canvas.addEventListener('mouseenter', function () {
+    if (!INTERACTIVE) return;
     isHovering = true;
   });
 
@@ -202,6 +212,7 @@ document.addEventListener('DOMContentLoaded', function () {
   });
 
   canvas.addEventListener('mousemove', function (e) {
+    if (!INTERACTIVE) return;
     var rect = canvas.getBoundingClientRect();
     hoverX = e.clientX - rect.left;
     hoverY = e.clientY - rect.top;
@@ -244,6 +255,7 @@ document.addEventListener('DOMContentLoaded', function () {
 
   var lastDrop = 0;
   canvas.addEventListener('click', function (e) {
+    if (!INTERACTIVE) return;
     if (nextTier < 0) return; // 尚未設定任何圖片，暫不生成
     var now = Date.now();
     if (now - lastDrop < 220) return;
@@ -354,7 +366,7 @@ document.addEventListener('DOMContentLoaded', function () {
     var y = window.scrollY;
     var delta = y - lastScrollY;
     lastScrollY = y;
-    if (!running || !delta) return;
+    if (!INTERACTIVE || !running || !delta) return;
     delta = Math.max(-50, Math.min(50, delta)); // 限制單次擾動幅度
     Composite.allBodies(world).forEach(function (b) {
       if (b.isStatic || b.tier === undefined) return;
